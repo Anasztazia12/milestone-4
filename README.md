@@ -17,6 +17,10 @@ The Old Ferryman is a made-up gastropub in Norfolk, England. This project is its
 - [Agile Planning](#agile-planning)
 - [Structure](#structure)
 - [Wireframes and Mockups](#wireframes-and-mockups)
+- [Surface](#surface)
+- [Data Schema](#data-schema)
+- [Technologies Used](#technologies-used)
+- [Deployment](#deployment)
 - [Bugs](#bugs)
 - [Credits](#credits)
 
@@ -288,6 +292,252 @@ These boards show the planned pages. They were made before coding, using the pla
 
 Tablet wireframes are still to be added.
 
+## Surface
+
+### Colour scheme
+
+The colours come from an old English riverside pub: dark bottle green paintwork, brass fittings and cream walls.
+
+| Colour | Hex | Where it is used |
+| --- | --- | --- |
+| Bottle green | `#1b4d3e` | Navbar, footer, outline buttons, the "How it works" circles |
+| Dark green | `#133a2e` | Hero background and hover states |
+| Petrol green | `#1f535c` | Main buttons such as "Add to bag" |
+| Brass | `#b8913a` | Small headings, borders and the carousel buttons |
+| Light brass | `#d4b064` | Small headings on dark green, because plain brass was too dark to read there |
+| Warm yellow | `#ecc94b` | The "Order now" button in the hero, so the main action stands out |
+| Cream | `#f7f3ea` | Page background |
+| Very dark green | `#10261f` | Text on the yellow and brass buttons |
+
+I checked the text colours with a contrast checker. The light brass was added because the brass headings on dark green only reached 3.3:1. Light brass reaches 4.7:1, which passes WCAG AA.
+
+### Fonts
+
+- **IM Fell English** (Google Fonts) for the pub name and the headings. It looks like old printed type, which suits a traditional pub.
+- **The Bootstrap system font** for everything else, because it is easy to read on every device and needs no download.
+
+### Design decisions
+
+- **The favourites carousel on the homepage plays by itself.** Usually autoplay is avoided, so I added ways for the user to stay in control: a pause button, the carousel stops when the mouse is over it or a card has keyboard focus, and it does not play at all for users who have turned on "reduce motion" in their device settings. It only moves the photos, so no sound plays and nothing pops up.
+- **Labels stay above every form field** instead of placeholders only, so screen readers can read them and the hint does not disappear while typing.
+
+## Data Schema
+
+The site uses a relational database: SQLite on my computer and PostgreSQL on Heroku. The diagram shows the models and how they are linked.
+
+```mermaid
+erDiagram
+    CATEGORY ||--o{ MENU_ITEM : contains
+    MENU_ITEM }o--o{ ALLERGEN : contains
+    USER ||--o{ ORDER : places
+    ORDER ||--|{ ORDER_LINE_ITEM : has
+    MENU_ITEM ||--o{ ORDER_LINE_ITEM : "ordered as"
+
+    CATEGORY {
+        int id PK
+        string name
+        int position
+    }
+    ALLERGEN {
+        int id PK
+        string name
+    }
+    MENU_ITEM {
+        int id PK
+        int category_id FK
+        string name
+        text description
+        text ingredients
+        decimal price
+        string image
+        bool is_vegetarian
+        bool is_baby_friendly
+        bool is_available
+    }
+    USER {
+        int id PK
+        string username
+        string email
+    }
+    ORDER {
+        int id PK
+        string order_number
+        int user_id FK
+        string full_name
+        string email
+        string phone_number
+        datetime collection_time
+        string status
+        string stripe_pid
+        decimal total
+        datetime created_on
+    }
+    ORDER_LINE_ITEM {
+        int id PK
+        int order_id FK
+        int menu_item_id FK
+        int quantity
+        decimal lineitem_total
+    }
+```
+
+### Models
+
+**Category** (menu app): a section of the menu, such as Starters, Burgers or Desserts. `position` sets the order the sections appear in.
+
+**Allergen** (menu app): one of the 14 allergens that UK food businesses must show. This is one of my own models.
+
+**MenuItem** (menu app): one dish. It belongs to one category and can have many allergens, and one allergen can be in many dishes (many-to-many). `is_available` lets staff hide a dish that has run out without deleting it. A dish cannot be deleted while it is part of an order (`PROTECT`), so old orders always stay complete.
+
+**User**: Django's built-in user, used through django-allauth.
+
+**Order** (checkout app): one order for collection. `order_number` is a random 32 character code made with `uuid`, so nobody can guess another customer's order. `status` moves from Received to Preparing to Ready, and this is what the customer follows after paying. If a user account is deleted, the order stays for the pub's records and `user` becomes empty (`SET_NULL`).
+
+**OrderLineItem** (checkout app): one dish in an order, with the quantity. `lineitem_total` is price times quantity and is worked out when the line is saved. `Order.update_total()` then adds up all the lines.
+
+A **Review** model is planned, so customers can rate dishes they have ordered.
+
+## Technologies Used
+
+### Languages
+
+- HTML, CSS and JavaScript for the pages, the styling and the interactive parts
+- Python 3.12 for the back end
+
+### Framework and libraries
+
+| Technology | What I use it for |
+| --- | --- |
+| [Django 5.2](https://www.djangoproject.com/) | The web framework: pages, forms, database models and the admin |
+| [django-allauth](https://allauth.org/) | Registration, login and logout |
+| [Bootstrap 5.3.3](https://getbootstrap.com/) | Layout, the navigation menu, forms and buttons |
+| [Stripe](https://stripe.com/) (test mode) | Card payments at checkout |
+| [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) | The old pub style font for headings, from Google Fonts |
+| [python-dotenv](https://pypi.org/project/python-dotenv/) | Reads the secret keys from the `.env` file on my computer |
+| [dj-database-url](https://pypi.org/project/dj-database-url/) | Reads the Heroku database address from `DATABASE_URL` |
+| [psycopg](https://www.psycopg.org/) | Connects Django to PostgreSQL |
+| [gunicorn](https://gunicorn.org/) | Runs the site on Heroku |
+| [WhiteNoise](https://whitenoise.readthedocs.io/) | Serves the CSS, JavaScript and images on Heroku |
+| [Pillow](https://python-pillow.org/) | Lets Django handle image fields |
+
+Exact versions are in `requirements.txt`.
+
+### Tools and services
+
+| Tool | What I use it for |
+| --- | --- |
+| [Heroku](https://www.heroku.com/) | Hosting the live site |
+| Heroku Postgres | The live database |
+| SQLite | The database on my own computer while I build the site |
+| [Git](https://git-scm.com/) and [GitHub](https://github.com/) | Version control and the project board |
+| [VS Code](https://code.visualstudio.com/) | Writing the code |
+| [favicon.io](https://favicon.io/) | Making the small favicon files |
+
+## Deployment
+
+- **Live site:**
+- **404 page:**
+
+### Deploying to Heroku
+
+1. **Create the app.** In the Heroku dashboard choose New, then Create new app, and pick the Europe region, because the pub and its customers are in England.
+
+2. **Add a database.** Under Resources add Heroku Postgres. Heroku then sets `DATABASE_URL` for you, and `settings.py` uses it instead of SQLite.
+
+3. **Add the config vars.** Under Settings, then Reveal Config Vars, add these. They are kept out of the code, so no secret is ever on GitHub.
+
+   | Key | Value |
+   | --- | --- |
+   | `SECRET_KEY` | A new long random key, different from the one on your computer |
+   | `ALLOWED_HOSTS` | The Heroku address without `https://`, for example `your-app-name.herokuapp.com` |
+   | `STRIPE_PUBLIC_KEY` | The publishable key from the Stripe dashboard (test mode) |
+   | `STRIPE_SECRET_KEY` | The secret key from the Stripe dashboard (test mode) |
+
+   Do not add `DEBUG`. When it is missing, `settings.py` treats it as `False`, so the live site never shows error details.
+
+4. **Connect GitHub.** Under Deploy choose GitHub, find the repository and connect it. Turn on Automatic Deploys from the `main` branch, so every push updates the site.
+
+5. **Deploy.** Click Deploy Branch for the first deploy. Heroku installs `requirements.txt`, collects the static files, and the `release` line in the `Procfile` runs the migrations:
+
+   ```text
+   release: python manage.py migrate
+   web: gunicorn old_ferryman.wsgi
+   ```
+
+6. **Load the menu.** Choose More, then Run console, and run:
+
+   ```text
+   python manage.py loaddata menu
+   ```
+
+   This adds the categories, allergens and dishes. Without it the menu page is empty.
+
+7. **Create an admin account.** In the same console run:
+
+   ```text
+   python manage.py createsuperuser
+   ```
+
+8. **Check the site.** Click Open app and make sure the menu, the bag, login and checkout work the same as on your computer.
+
+### Running the project on your own computer
+
+1. **Clone the repository** and go into the folder:
+
+   ```text
+   git clone https://github.com/Anasztazia12/milestone-4.git
+   cd milestone-4
+   ```
+
+2. **Create a virtual environment and install the packages.** This keeps the project's packages separate from the rest of your computer:
+
+   ```text
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+   On macOS or Linux, activate it with `source .venv/bin/activate`.
+
+3. **Create a `.env` file** in the project folder. It is listed in `.gitignore`, so it is never committed:
+
+   ```text
+   SECRET_KEY=your-own-long-random-key
+   DEBUG=True
+   STRIPE_PUBLIC_KEY=pk_test_...
+   STRIPE_SECRET_KEY=sk_test_...
+   ```
+
+   `DEBUG=True` is only for your own computer. Without it the site tries to use HTTPS and will not open locally.
+
+4. **Create the database and load the menu.** On your computer the site uses SQLite, so nothing else needs to be installed:
+
+   ```text
+   python manage.py migrate
+   python manage.py loaddata menu
+   python manage.py createsuperuser
+   ```
+
+5. **Start the server:**
+
+   ```text
+   python manage.py runserver
+   ```
+
+   Open <http://127.0.0.1:8000/>. The admin is at <http://127.0.0.1:8000/admin/>.
+
+6. **Run the tests:**
+
+   ```text
+   python manage.py test
+   ```
+
+### Security
+
+- `SECRET_KEY` and the Stripe keys are only read from environment variables. There is no fallback value in the code.
+- The first commits of the project still contain the default key that Django creates with a new project. That key was replaced before deployment and is not used anywhere.
+- `DEBUG` is off on Heroku, and the extra HTTPS and cookie settings in `settings.py` only turn on when `DEBUG` is off.
+
 ## Bugs
 
 I wrote down each bug when it happened, what caused it and how I fixed it.
@@ -336,9 +586,7 @@ I used ChatGPT to help with the wireframes and Claude to help with planning the 
 
 ### Libraries
 
-- [Bootstrap 5.3.3](https://getbootstrap.com/) for layout and the navigation menu
-- [django-allauth](https://allauth.org/) for registration and login
-- [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English) from Google Fonts for the pub name
+The libraries and tools are listed with links in [Technologies Used](#technologies-used).
 
 ### Design images
 
@@ -349,6 +597,7 @@ The wireframe and mockup boards in docs/wireframes were generated with ChatGPT (
 I looked at these restaurant websites for ideas on layout and style. No code, images or branding were copied from them.
 
 - [Pho](https://www.phocafe.co.uk/): large bold headings, food photos in the hero, rounded buttons and gentle movement.
+
 - [Adachi](https://adachirestaurant.com/): headings broken into short lines, a clear grid of menu tiles and order buttons that are easy to find.
 
 ### Photos

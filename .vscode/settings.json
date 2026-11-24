@@ -1,6 +1,20 @@
 {
     "cSpell.words": [
+        "allauth",
+        "autoplay",
+        "colour",
+        "colours",
+        "createsuperuser",
         "favourites",
-        "timedelta"
+        "gunicorn",
+        "herokuapp",
+        "lineitem",
+        "Procfile",
+        "psycopg",
+        "runserver",
+        "timedelta",
+        "venv",
+        "WCAG",
+        "wsgi"
     ]
 }

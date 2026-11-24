@@ -8,6 +8,17 @@ The project uses Django's built-in test framework. Run all tests with:
 python manage.py test
 ```
 
+## Manual tests
+
+| Feature | Steps | Expected | Result |
+| --- | --- | --- | --- |
+| 404 page | Open a page that does not exist on the live site, for example `/404` | The "Page not found" page shows with the navbar and buttons, and goes back to the home page after 10 seconds | Pass |
+| 404 page, stay | Click "Stay on this page" | The countdown stops and the page stays open | Pass |
+
+![The 404 page on the live site](assets/images/test/404-page.png)
+
+**404 page on the live site:**
+
 ## Bugs
 
 ### 1. Bag stopped working after adding menu sorting
