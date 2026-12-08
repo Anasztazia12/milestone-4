@@ -30,9 +30,7 @@ class OrderForm(forms.ModelForm):
             earliest.strftime('%Y-%m-%dT%H:%M')
         )
 
-
     def clean_collection_time(self):
-        """The kitchen needs at least 20 minutes to cook the food."""
         collection_time = self.cleaned_data['collection_time']
         earliest = timezone.localtime() + timedelta(minutes=20)
         if collection_time < earliest:

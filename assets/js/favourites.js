@@ -1,4 +1,3 @@
-/* Pub favourites slider: centres a dish and leaves the previous and next dishes in view. */
 document.addEventListener('DOMContentLoaded', function () {
     const track = document.getElementById('favourites-track');
     const previousButton = document.getElementById('favourites-prev');
@@ -30,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         centreCard(cards[target], motion);
     }
 
+    // Arrows
     previousButton.addEventListener('click', function () {
         move(-1);
     });
@@ -37,11 +37,11 @@ document.addEventListener('DOMContentLoaded', function () {
         move(1);
     });
 
-    /* Move to the next dish. */
     const pauseButton = document.getElementById('favourites-pause');
     let timer = null;
     let pausedByUser = motion === 'auto';
 
+    // Autoplay
     function startSlideshow() {
         if (pausedByUser || timer) {
             return;
@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Pause button
     pauseButton.addEventListener('click', function () {
         pausedByUser = !pausedByUser;
         updatePauseButton();
@@ -75,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    /* Stop while the visitor is looking at or using the slider. */
+    // Stop on hover and focus
     track.addEventListener('mouseenter', stopSlideshow);
     track.addEventListener('mouseleave', startSlideshow);
     track.addEventListener('focusin', stopSlideshow);

@@ -6,7 +6,6 @@ from .models import Category, MenuItem
 
 
 def menu_list(request):
-    """Show every category with its available items."""
     available_items = MenuItem.objects.filter(
         is_available=True
     ).prefetch_related('allergens')

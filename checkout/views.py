@@ -7,7 +7,6 @@ from .forms import OrderForm
 
 @login_required
 def checkout(request):
-    """Show the checkout form with the customer's details filled in."""
     bag = request.session.get('bag', {})
     if not bag:
         messages.error(request, 'Your bag is empty.')

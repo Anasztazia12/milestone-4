@@ -9,7 +9,6 @@ from menu.models import MenuItem
 
 @require_POST
 def add_to_bag(request, item_id):
-    """Add the requested quantity of an available menu item to the session bag."""
     item = get_object_or_404(MenuItem, pk=item_id, is_available=True)
     try:
         quantity = int(request.POST.get('quantity', 1))
@@ -29,7 +28,6 @@ def add_to_bag(request, item_id):
 
 
 def view_bag(request):
-    """Display the menu items and quantities currently stored in the session."""
     bag = request.session.get('bag', {})
     items = MenuItem.objects.filter(pk__in=bag.keys()).order_by('name')
     bag_items = []
@@ -53,7 +51,6 @@ def view_bag(request):
 
 @require_POST
 def adjust_bag(request, item_id):
-    """Change the quantity of an item in the bag, or remove it at zero."""
     item = get_object_or_404(MenuItem, pk=item_id)
     try:
         quantity = int(request.POST.get('quantity', 0))
@@ -80,7 +77,6 @@ def adjust_bag(request, item_id):
 
 @require_POST
 def remove_from_bag(request, item_id):
-    """Remove an item from the bag completely."""
     item = get_object_or_404(MenuItem, pk=item_id)
     bag = request.session.get('bag', {})
     bag.pop(str(item.pk), None)

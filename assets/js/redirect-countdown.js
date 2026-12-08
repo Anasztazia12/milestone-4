@@ -1,9 +1,8 @@
-/* 404 page: count down from 10 and go back to the home page,
-   unless the user chooses to stay. */
 const redirectMessage = document.getElementById("redirect-message");
 const secondsText = document.getElementById("redirect-seconds");
 const stopButton = document.getElementById("redirect-stop");
 
+// Count down to the home page
 if (redirectMessage && secondsText && stopButton) {
     const homeUrl = redirectMessage.dataset.homeUrl;
     let secondsLeft = 10;
@@ -18,7 +17,7 @@ if (redirectMessage && secondsText && stopButton) {
         }
     }, 1000);
 
-    /* Let the user stop the countdown and read the page. */
+    // Stay on this page
     stopButton.addEventListener("click", function () {
         clearInterval(timer);
         redirectMessage.textContent = "Countdown stopped. Use the buttons below when you are ready.";
