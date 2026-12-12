@@ -1,5 +1,6 @@
 from datetime import timedelta
 from decimal import Decimal
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.test import TestCase
@@ -78,7 +79,9 @@ class CheckoutPageTests(TestCase):
 
         self.assertRedirects(response, reverse('menu'))
 
-    def test_checkout_page_shows_form_and_total(self):
+    @patch('checkout.views.stripe.PaymentIntent.create')
+    def test_checkout_page_shows_form_and_total(self, mock_create):
+        mock_create.return_value.client_secret = 'pi_test_secret'
         self.client.force_login(self.user)
         self.put_dish_in_bag()
 
@@ -87,6 +90,27 @@ class CheckoutPageTests(TestCase):
         self.assertTemplateUsed(response, 'checkout/checkout.html')
         self.assertContains(response, 'name="collection_time"')
         self.assertContains(response, 'Order total')
+
+    @patch('checkout.views.stripe.PaymentIntent.create')
+    def test_checkout_page_has_card_element(self, mock_create):
+        mock_create.return_value.client_secret = 'pi_test_secret'
+        self.client.force_login(self.user)
+        self.put_dish_in_bag()
+
+        response = self.client.get(reverse('checkout:checkout'))
+
+        self.assertContains(response, 'id="card-element"')
+        self.assertContains(response, 'pi_test_secret')
+
+    @patch('checkout.views.stripe.PaymentIntent.create')
+    def test_payment_amount_is_in_pence(self, mock_create):
+        mock_create.return_value.client_secret = 'pi_test_secret'
+        self.client.force_login(self.user)
+        self.put_dish_in_bag()
+
+        self.client.get(reverse('checkout:checkout'))
+
+        mock_create.assert_called_once_with(amount=2500, currency='gbp')
 
 
 class OrderFormTests(TestCase):
