@@ -49,6 +49,18 @@ class AccountPageTests(TestCase):
         self.assertTrue(
             get_user_model().objects.filter(email='new@example.com').exists()
         )
+    def test_login_page_uses_bootstrap_form(self):
+        response = self.client.get(reverse('account_login'))
+        self.assertContains(response, 'class="form-control"')
+        self.assertContains(response, 'Forgot your password?')
+
+    def test_wrong_password_shows_error(self):
+        response = self.client.post(reverse('account_login'), {
+            'login': 'nobody@example.com',
+            'password': 'wrong-pass',
+        })
+        self.assertContains(response, 'alert alert-danger')
+
     def test_logout_page_has_cancel_link(self):
         user = get_user_model().objects.create_user(
             username='guest', email='guest@example.com', password='Ferry-pass-123'

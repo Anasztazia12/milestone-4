@@ -105,6 +105,14 @@ class MenuPageTests(TestCase):
             prices = [item.price for item in category.available_items]
             self.assertEqual(prices, sorted(prices))
 
+    def test_menu_shows_quantity_already_in_bag(self):
+        item = MenuItem.objects.get(name='Beef Steak')
+        session = self.client.session
+        session['bag'] = {str(item.pk): 2}
+        session.save()
+
+        self.assertContains(response, '2 in your bag', count=1)
+
     def test_unknown_sort_does_not_break_menu(self):
         response = self.client.get(reverse('menu') + '?sort=wrong')
         self.assertEqual(response.status_code, 200)

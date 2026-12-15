@@ -37,6 +37,12 @@ def menu_list(request):
     categories = Category.objects.prefetch_related(
         Prefetch('items', queryset=available_items, to_attr='available_items')
     )
+
+    bag = request.session.get('bag', {})
+    for category in categories:
+        for item in category.available_items:
+            item.in_bag = bag.get(str(item.pk), 0)
+
     return render(request, 'menu/menu_list.html', {
         'categories': categories,
         'current_sorting': current_sorting,

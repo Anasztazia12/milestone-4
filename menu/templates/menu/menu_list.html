@@ -49,6 +49,9 @@
                                     </div>
                                     <button class="btn btn-success" type="submit">Add to bag</button>
                                 </form>
+                                {% if item.in_bag %}
+                                <p class="small text-success fw-semibold mb-3">{{ item.in_bag }} in your bag</p>
+                                {% endif %}
                                 <div class="mt-auto">
                                     {% with item.allergens.all as allergens %}
                                     {% if allergens %}
