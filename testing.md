@@ -8,6 +8,12 @@ The project uses Django's built-in test framework. Run all tests with:
 python manage.py test
 ```
 
+To run the tests for one app only, add its name, for example `python manage.py test checkout`.
+
+On 15 December 2026 all 50 tests passed.
+
+![All 50 automated tests passing](assets/images/test/automated-tests-pass.png)
+
 ## Manual tests
 
 | Feature | Steps | Expected | Result |
@@ -18,6 +24,22 @@ python manage.py test
 ![The 404 page on the live site](assets/images/test/404-page.png)
 
 **404 page on the live site:**
+
+## Validation
+
+### HTML
+
+Checked on the live site with the [W3C Nu Html Checker](https://validator.w3.org/nu/).
+
+| Page | Result |
+| --- | --- |
+| Home | |
+| Menu | No errors or warnings |
+| Bag | No errors or warnings |
+
+![W3C result for the menu page](assets/images/test/html-validator-menu.png)
+
+![W3C result for the bag page](assets/images/test/html-validator-bag.png)
 
 ## Bugs
 
