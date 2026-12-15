@@ -80,3 +80,11 @@ python manage.py test
 **Bug:** `test_collection_time_in_one_hour_is_valid` failed with `AssertionError: False is not true`.
 
 **Fix:** changed the minimum time from 60 minutes to 20 minutes, so an order for one hour ahead is accepted.
+
+### 9. HTML validator error on the home page
+
+**Bug:** the W3C validator showed an error: `The aria-label attribute must not be specified on any div element unless the element has a role value`.
+
+![W3C validator error on the home page](assets/images/test/html-validator-home-error.png)
+
+**Fix:** added `role="region"` to the favourites slider.

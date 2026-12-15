@@ -111,6 +111,8 @@ class MenuPageTests(TestCase):
         session['bag'] = {str(item.pk): 2}
         session.save()
 
+        response = self.client.get(reverse('menu'))
+
         self.assertContains(response, '2 in your bag', count=1)
 
     def test_unknown_sort_does_not_break_menu(self):
