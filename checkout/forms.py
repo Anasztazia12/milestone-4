@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import time, timedelta
 
 from django import forms
 from django.utils import timezone
@@ -7,7 +7,6 @@ from .models import Order
 
 
 class OrderForm(forms.ModelForm):
-    """Contact details and collection time for an order."""
 
     class Meta:
         model = Order
@@ -25,16 +24,34 @@ class OrderForm(forms.ModelForm):
         self.fields['collection_time'].required = True
         for field in self.fields.values():
             field.widget.attrs['class'] = 'form-control'
-        earliest = timezone.localtime() + timedelta(minutes=20)
+        earliest = timezone.localtime() + timedelta(hours=1)
         self.fields['collection_time'].widget.attrs['min'] = (
             earliest.strftime('%Y-%m-%dT%H:%M')
         )
 
     def clean_collection_time(self):
+        now = timezone.localtime()
         collection_time = self.cleaned_data['collection_time']
-        earliest = timezone.localtime() + timedelta(minutes=20)
-        if collection_time < earliest:
+        collection_time = timezone.localtime(collection_time)
+        closing = time(21)
+        if collection_time.weekday() in [4, 5]:
+            closing = time(23)
+        last_order = time(closing.hour - 1)
+
+        if now.time() < time(11, 30) or now.time() > last_order:
             raise forms.ValidationError(
-                'Please choose a time at least 20 minutes from now.'
+                'Sorry, we are not taking orders right now.'
+            )
+        if collection_time.date() != now.date():
+            raise forms.ValidationError(
+                'You can only order for today.'
+            )
+        if collection_time < now + timedelta(hours=1):
+            raise forms.ValidationError(
+                'Your food takes one hour to prepare.'
+            )
+        if collection_time.time() > closing:
+            raise forms.ValidationError(
+                'Please choose a time before we close.'
             )
         return collection_time

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Terms and Conditions | The Old Ferryman{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container terms">
+        <h1>Terms and Conditions</h1>
+        <p class="text-secondary">Last updated: 20 December 2026</p>
+
+        <div class="alert alert-warning" role="note">
+            The Old Ferryman is a student project, not a real pub. Payments run in Stripe test mode, so please do not enter real card details. No food will be made and no money is taken.
+        </div>
+
+        <h2 class="h4 mt-4">1. About these terms</h2>
+        <p>These terms explain how ordering food for collection from The Old Ferryman works. By placing an order, you agree to them.</p>
+
+        <h2 class="h4 mt-4">2. Your account</h2>
+        <ul>
+            <li>You need an account to place an order.</li>
+            <li>Please give a real phone number, so we can call you about your order.</li>
+            <li>Keep your password safe and do not share your account.</li>
+        </ul>
+
+        <h2 class="h4 mt-4">3. Opening hours and collection</h2>
+        <ul>
+            <li>Sunday to Thursday: 12:00 to 21:00.</li>
+            <li>Friday and Saturday: 12:00 to 23:00.</li>
+            <li>You can only order for collection on the same day.</li>
+            <li>We take orders from 11:30 until one hour before closing: 20:00 from Sunday to Thursday, and 22:00 on Friday and Saturday.</li>
+            <li>Your food takes one hour to prepare, so your collection time must be at least one hour after you order.</li>
+            <li>Please collect your food from the bar and give your name and order number.</li>
+        </ul>
+
+        <h2 class="h4 mt-4">4. Prices and payment</h2>
+        <ul>
+            <li>All prices are in British pounds (GBP) and include VAT.</li>
+            <li>You pay in full when you order. Card payments are handled by Stripe. We never see or store your card number.</li>
+            <li>Your order is only confirmed when the payment has gone through and you see the order confirmation page.</li>
+        </ul>
+
+        <h2 class="h4 mt-4">5. Cancellations and refunds</h2>
+        <ul>
+            <li>To cancel, please phone us on <a href="tel:+447700900123">07700 900123</a> before we start preparing your order. You can see this on the My orders page.</li>
+            <li>Food that has been prepared cannot be refunded, because it cannot be sold again.</li>
+            <li>If something is wrong with your food, tell a member of staff when you collect it and we will put it right.</li>
+            <li>If we have to cancel your order, for example because a dish has run out, you will get a full refund.</li>
+            <li>Food that is not collected within one hour of the collection time cannot be refunded.</li>
+        </ul>
+
+        <h2 class="h4 mt-4">6. Allergies</h2>
+        <p>Allergens are listed on the menu for every dish. Our kitchen handles all 14 major allergens, so we cannot promise that any dish is completely free from them. If you have a severe allergy, please phone us on <a href="tel:+447700900123">07700 900123</a> before you order.</p>
+
+        <h2 class="h4 mt-4">7. Your personal details</h2>
+        <p>We keep your name, email address, phone number and order history. We use them only to prepare your order and contact you about it. We do not sell your details or send you marketing.</p>
+
+        <h2 class="h4 mt-4">8. Using the website</h2>
+        <p>Please do not try to access another customer's account or orders, get around the payment, or harm the website in any way.</p>
+
+        <h2 class="h4 mt-4">9. Changes to these terms</h2>
+        <p>We may update these terms. The date at the top of this page shows when they last changed.</p>
+
+        <h2 class="h4 mt-4">10. The law</h2>
+        <p>These terms are governed by the law of England and Wales. They do not affect your legal rights as a consumer.</p>
+
+        <h2 class="h4 mt-4">11. Contact us</h2>
+        <p>If you have a question about your order or these terms, phone us on <a href="tel:+447700900123">07700 900123</a> during opening hours.</p>
+
+        <a class="btn btn-outline-success mt-3" href="{% url 'menu' %}">Back to the menu</a>
+    </div>
+</section>
+{% endblock %}

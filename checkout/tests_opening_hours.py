@@ -18,49 +18,54 @@ class OpeningHoursTests(TestCase):
             })
             return form.is_valid()
 
+    def test_collection_in_one_hour_is_valid(self):
+        self.assertTrue(
+            self.order_is_valid('2027-01-12T14:00', '2027-01-12T15:00')
+        )
+
+    def test_collection_needs_one_hour_to_prepare(self):
+        self.assertFalse(
+            self.order_is_valid('2027-01-12T14:00', '2027-01-12T14:45')
+        )
+
+    def test_collection_in_the_past_is_invalid(self):
+        self.assertFalse(
+            self.order_is_valid('2027-01-12T14:00', '2027-01-12T13:00')
+        )
+
     def test_collection_at_3am_is_invalid(self):
         self.assertFalse(
-            self.order_is_valid('2027-01-11T15:00', '2027-01-12T03:00')
+            self.order_is_valid('2027-01-12T01:00', '2027-01-12T03:00')
         )
 
-    def test_tuesday_closes_at_9pm(self):
-        self.assertTrue(
-            self.order_is_valid('2027-01-11T15:00', '2027-01-12T20:30')
-        )
+    def test_orders_are_only_for_today(self):
         self.assertFalse(
-            self.order_is_valid('2027-01-11T15:00', '2027-01-12T21:30')
+            self.order_is_valid('2027-01-12T14:00', '2027-01-13T14:00')
         )
 
-    def test_friday_and_saturday_close_at_11pm(self):
-        self.assertTrue(
-            self.order_is_valid('2027-01-11T15:00', '2027-01-15T22:30')
-        )
-        self.assertTrue(
-            self.order_is_valid('2027-01-11T15:00', '2027-01-16T22:30')
-        )
-
-    def test_same_day_orders_start_half_an_hour_before_opening(self):
+    def test_orders_start_at_half_past_eleven(self):
         self.assertFalse(
             self.order_is_valid('2027-01-12T11:15', '2027-01-12T13:00')
         )
         self.assertTrue(
-            self.order_is_valid('2027-01-12T11:30', '2027-01-12T13:00')
+            self.order_is_valid('2027-01-12T11:30', '2027-01-12T12:30')
         )
 
-    def test_same_day_orders_stop_one_hour_before_closing(self):
+    def test_tuesday_orders_stop_at_8pm(self):
         self.assertTrue(
-            self.order_is_valid('2027-01-12T19:45', '2027-01-12T20:30')
+            self.order_is_valid('2027-01-12T20:00', '2027-01-12T21:00')
         )
         self.assertFalse(
-            self.order_is_valid('2027-01-12T20:00', '2027-01-12T20:45')
+            self.order_is_valid('2027-01-12T20:15', '2027-01-12T21:15')
         )
 
-    def test_order_for_tomorrow_can_be_placed_at_night(self):
+    def test_friday_and_saturday_orders_stop_at_10pm(self):
         self.assertTrue(
-            self.order_is_valid('2027-01-12T23:30', '2027-01-13T13:00')
+            self.order_is_valid('2027-01-15T22:00', '2027-01-15T23:00')
         )
-
-    def test_collection_more_than_7_days_ahead_is_invalid(self):
+        self.assertTrue(
+            self.order_is_valid('2027-01-16T22:00', '2027-01-16T23:00')
+        )
         self.assertFalse(
-            self.order_is_valid('2027-01-11T15:00', '2027-01-19T13:00')
+            self.order_is_valid('2027-01-16T22:15', '2027-01-16T23:15')
         )

@@ -136,15 +136,6 @@ class OrderFormTests(TestCase):
             'collection_time': collection_time.strftime('%Y-%m-%dT%H:%M'),
         }
 
-    def test_collection_time_in_one_hour_is_valid(self):
-        form = OrderForm(data=self.form_data(60))
-        self.assertTrue(form.is_valid())
-
-    def test_collection_time_in_the_past_is_invalid(self):
-        form = OrderForm(data=self.form_data(-60))
-        self.assertFalse(form.is_valid())
-        self.assertIn('collection_time', form.errors)
-
     def test_phone_number_is_required(self):
         data = self.form_data(60)
         data['phone_number'] = ''

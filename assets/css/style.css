@@ -382,3 +382,7 @@ h2 {
         grid-column: auto;
     }
 }
+
+.terms {
+    max-width: 50rem;
+}

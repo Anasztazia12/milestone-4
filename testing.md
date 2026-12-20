@@ -137,7 +137,7 @@ Screenshot from 20 December 2026:
 
 ![Checkout form accepting a 3am collection time](assets/images/test/collection-time-3am.png)
 
-**Fix:** not fixed yet.
+**Fix:** wrote failing tests first in `checkout/tests_opening_hours.py`, then changed `clean_collection_time`. Orders are now for the same day only, from 11:30 until one hour before closing, with one hour to prepare the food.
 
 ### 11. A dish taken off the menu stayed in the bag
 
