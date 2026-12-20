@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Order received | The Old Ferryman{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-3">Thank you, {{ order.full_name }}</h1>
+        <p class="mb-1">Order number: <strong class="text-break">{{ order.order_number }}</strong></p>
+        <p class="mb-4">Collect at: <strong>{{ order.collection_time|date:"j F Y, H:i" }}</strong></p>
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h4">Your order</h2>
+                <ul class="list-group list-group-flush">
+                    {% for line in order.lineitems.all %}
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>{{ line.quantity }} x {{ line.menu_item.name }}</span>
+                        <span>£{{ line.lineitem_total|floatformat:2 }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <p class="h5 text-end mt-3 mb-0">Total: £{{ order.total|floatformat:2 }}</p>
+            </div>
+        </div>
+        <a class="btn btn-success" href="{% url 'menu' %}">Back to menu</a>
+    </div>
+</section>
+{% endblock %}
