@@ -113,6 +113,20 @@ class CheckoutPageTests(TestCase):
         mock_create.assert_called_once_with(amount=2500, currency='gbp')
 
 
+class MyOrdersTests(TestCase):
+    def test_customer_only_sees_own_orders(self):
+        user = User.objects.create_user(username='diner', password='test-pass-123')
+        other = User.objects.create_user(username='other', password='test-pass-123')
+        own_order = Order.objects.create(user=user, full_name='Diner One')
+        other_order = Order.objects.create(user=other, full_name='Diner Two')
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('checkout:my_orders'))
+
+        self.assertContains(response, own_order.order_number)
+        self.assertNotContains(response, other_order.order_number)
+
+
 class OrderFormTests(TestCase):
     def form_data(self, minutes_from_now):
         collection_time = timezone.now() + timedelta(minutes=minutes_from_now)

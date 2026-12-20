@@ -22,7 +22,8 @@
                 <p class="h5 text-end mt-3 mb-0">Total: £{{ order.total|floatformat:2 }}</p>
             </div>
         </div>
-        <a class="btn btn-success" href="{% url 'menu' %}">Back to menu</a>
+        <a class="btn btn-success" href="{% url 'checkout:my_orders' %}">Track your order</a>
+        <a class="btn btn-outline-success" href="{% url 'menu' %}">Back to menu</a>
     </div>
 </section>
 {% endblock %}

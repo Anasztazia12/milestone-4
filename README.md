@@ -250,15 +250,27 @@ The site must work on phones, tablets and desktops. This is not a separate user 
 
 ## Agile Planning
 
-I planned the project on a [GitHub Projects board](https://github.com/users/Anasztazia12/projects/15/views/1). Each user story is a GitHub issue with a MoSCoW label (Must-have, Should-have or Could-have). The issues are cards on the board, and each card moves from Todo to In Progress to Done, so I can see what is finished and what comes next.
+I planned the project on a [GitHub Projects board](https://github.com/users/Anasztazia12/projects/15/views/1). Each user story is a [GitHub issue](https://github.com/Anasztazia12/milestone-4/issues?q=is%3Aissue) with a MoSCoW label (Must-have, Should-have or Could-have). The issues are cards on the board, and each card moves from Todo to In Progress to Done, so I can see what is finished and what comes next.
 
-The user stories as issues with their MoSCoW labels:
+The user stories as issues with their MoSCoW labels on 11 November 2026:
 
 ![User story issues with MoSCoW labels](docs/agile/issues-moscow-labels.png)
 
 The board on 11 November 2026, with all 16 user stories in Todo:
 
 ![Project board with all user stories in Todo](docs/agile/project-board-start.png)
+
+Open issues on 20 December 2026 (8 of 16):
+
+![Open issues](docs/agile/open-issues.png)
+
+Closed issues on 20 December 2026 (8 of 16):
+
+![Closed issues](docs/agile/closed-issues.png)
+
+The board on 20 December 2026, with 8 user stories in Done:
+
+![Project board with 8 user stories in Todo and 8 in Done](docs/agile/project-board-progress.png)
 
 ## Structure
 
@@ -550,6 +562,8 @@ I wrote down each bug when it happened, what caused it and how I fixed it.
 File "bag/views.py", line 5
 ImportError: cannot import name 'Category' from 'bag.models'
 ```
+
+Screenshot from 7 November 2026:
 
 ![Test error after pasting into the wrong file](assets/images/test/bag-views-import-error.png)
 

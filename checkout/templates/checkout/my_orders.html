@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | The Old Ferryman{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-4">My orders</h1>
+
+        {% for order in orders %}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h4">Collect at {{ order.collection_time|date:"j F Y, H:i" }}</h2>
+                <p class="small text-secondary text-break">Order number: {{ order.order_number }}</p>
+
+                <ol class="list-unstyled d-flex flex-wrap gap-2">
+                    {% for value, label in statuses %}
+                    {% if value == order.status %}
+                    <li class="badge rounded-pill text-bg-success fs-6" aria-current="step">{{ label }}</li>
+                    {% else %}
+                    <li class="badge rounded-pill border bg-white text-secondary fs-6">{{ label }}</li>
+                    {% endif %}
+                    {% endfor %}
+                </ol>
+
+                {% if order.status == 'ready' %}
+                <p class="fw-semibold">Your food is ready to collect.</p>
+                {% endif %}
+
+                <ul class="mb-3">
+                    {% for line in order.lineitems.all %}
+                    <li>{{ line.quantity }} x {{ line.menu_item.name }}</li>
+                    {% endfor %}
+                </ul>
+                <p class="fw-semibold mb-0">Total: £{{ order.total|floatformat:2 }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p>You have no orders yet.</p>
+        <a class="btn btn-success" href="{% url 'menu' %}">See the menu</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

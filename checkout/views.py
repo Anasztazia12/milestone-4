@@ -110,3 +110,12 @@ def checkout_success(request, order_number):
         Order, order_number=order_number, user=request.user
     )
     return render(request, 'checkout/success.html', {'order': order})
+
+
+@login_required
+def my_orders(request):
+    orders = Order.objects.filter(user=request.user)
+    return render(request, 'checkout/my_orders.html', {
+        'orders': orders,
+        'statuses': Order.STATUS_CHOICES,
+    })
